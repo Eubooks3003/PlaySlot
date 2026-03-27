@@ -1,0 +1,9 @@
+{
+    "dataset_name": "MimicgenRGBD",
+    "shuffle_train": true,
+    "shuffle_eval": false,
+    "datapath": "/home/ellina/Desktop/data/3D-DLP-mimicgen-data/preprocessed_rgb",
+    "num_frames": 8,
+    "img_size": [84, 84],
+    "random_start": true
+}

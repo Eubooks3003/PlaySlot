@@ -1,0 +1,27 @@
+name: PlaySlot
+channels:
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch-cuda=12.4
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pip
+  - pip:
+      - argparse
+      - imageio
+      - matplotlib
+      - numba
+      - numpy
+      - opencv-python
+      - pillow
+      - piqa
+      - scikit-image
+      - scikit-learn
+      - scipy
+      - tabulate
+      - tensorboard
+      - tqdm

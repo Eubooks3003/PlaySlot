@@ -127,7 +127,8 @@ class SAVi(nn.Module):
         
         self.decoder = get_decoder(
                 in_channels=self.slot_dim,
-                decoder=decoder_params
+                decoder=decoder_params,
+                out_channels=self.in_channels + 1  # image channels + 1 mask channel
             )
         return
 

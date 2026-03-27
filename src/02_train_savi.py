@@ -90,10 +90,15 @@ class Trainer(BaseTrainer):
         recons_objs = out_model.get("recons_objs")
         recons_masks = out_model.get("masks")
 
+        # slice to RGB (first 3 channels) for visualization if input has more than 3 channels
+        vis_videos = videos[0][:N, :3]
+        vis_recons = recons_history[0][:N, :3]
+        vis_objs = recons_objs[0][:N, :, :3]
+
         # output reconstructions and input images
         visualize_recons(
-                imgs=videos[0][:N],
-                recons=recons_history[0][:N].clamp(0, 1),
+                imgs=vis_videos,
+                recons=vis_recons.clamp(0, 1),
                 tag="_recons", 
                 savepath=None,
                 tb_writer=self.writer,
@@ -114,7 +119,7 @@ class Trainer(BaseTrainer):
             )
 
         # Rendered individual combination of an object with its masks
-        recon_combined = recons_objs[0][:N] * recons_masks[0][:N]
+        recon_combined = vis_objs * recons_masks[0][:N]
         _ = visualize_decomp(
                 recon_combined.clamp(0, 1),
                 savepath=None,

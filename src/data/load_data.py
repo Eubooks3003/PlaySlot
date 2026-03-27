@@ -58,6 +58,10 @@ def load_data(exp_params, split="train"):
     elif dataset_name == "ButtonPress_ExpertDemos":
         from data.ButtonPress import ButtonPressExpertDemos
         dataset = ButtonPressExpertDemos(split=split, **db_params)
+    # Mimicgen RGBD Dataset
+    elif dataset_name == "MimicgenRGBD":
+        from data.MimicgenRGBD import MimicgenRGBD
+        dataset = MimicgenRGBD(split=split, **db_params)
     else:
         raise NotImplementedError(
                 f"""ERROR! Dataset'{dataset_name}' is not available.
@@ -101,8 +105,8 @@ def unwrap_batch_data(exp_params, batch_data):
     elif exp_params["dataset"]["dataset_name"] in [
                 "ButtonPress", "ButtonPress_ExpertDemos",
                 "BlockPush", "BlockPush_ExpertDemos",
-                "Sketchy"
-            ]: 
+                "Sketchy", "MimicgenRGBD"
+            ]:
         videos, targets, all_reps = batch_data
         others["actions"] = all_reps.get("actions")
     else:

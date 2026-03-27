@@ -1,0 +1,76 @@
+{
+    "dataset": {
+        "dataset_name": "MimicgenRGBD",
+        "shuffle_train": true,
+        "shuffle_eval": false,
+        "datapath": "/home/ellina/Desktop/data/3D-DLP-mimicgen-data/preprocessed_rgb",
+        "num_frames": 8,
+        "img_size": [84, 84],
+        "random_start": true
+    },
+    "model": {
+        "model_name": "SAVi",
+        "model_params": {
+            "num_slots": 8,
+            "slot_dim": 128,
+            "num_iterations_first": 3,
+            "num_iterations": 1,
+            "in_channels": 4,
+            "mlp_hidden": 256,
+            "mlp_encoder_dim": 128,
+            "initializer": "LearnedRandom",
+            "transition_module_params": {
+                "model_name": "TransformerBlock",
+                "num_heads": 4,
+                "head_dim": 32,
+                "mlp_size": 512
+            },
+            "encoder": {
+                "encoder_name": "ConvEncoder",
+                "encoder_params": {
+                    "num_channels": [32, 32, 32, 32],
+                    "kernel_size": 5,
+                    "resolution": [84, 84],
+                    "downsample_encoder": false,
+                    "downsample": 2
+                }
+            },
+            "decoder": {
+                "decoder_name": "ConvDecoder",
+                "decoder_params": {
+                    "num_channels": [64, 64, 64, 64],
+                    "kernel_size": 5,
+                    "resolution": [84, 84],
+                    "downsample_decoder": false,
+                    "upsample": 1
+                }
+            }
+        }
+    },
+    "loss": [
+        {
+            "type": "mse",
+            "weight": 1
+        }
+    ],
+    "training": {
+        "num_epochs": 500,
+        "save_frequency": 10,
+        "log_frequency": 100,
+        "image_log_frequency": 500,
+        "batch_size": 4,
+        "train_iters_per_epoch": 1000,
+        "valid_iters_per_epoch": 100,
+        "lr": 0.0002,
+        "scheduler": "cosine_annealing",
+        "scheduler_steps": 300000,
+        "lr_warmup": true,
+        "warmup_steps": 4000,
+        "gradient_clipping": true,
+        "clipping_max_value": 0.05
+    },
+    "_general": {
+        "exp_path": "experiments/MimicgenRGBD",
+        "created_time": "2026-03-27"
+    }
+}
